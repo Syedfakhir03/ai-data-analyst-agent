@@ -10,7 +10,7 @@ import os
 import sqlite3
 
 DB_PATH = os.getenv("SHOP_DB", "data/shop.db")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 MAX_STEPS = 6
 MAX_ROWS = 100
 
@@ -81,7 +81,7 @@ def ask(question, client=None):
         for call in response.function_calls:
             result = run_sql(call.args.get("query", ""))
             steps.append({"sql": call.args.get("query", ""), "result": result})
-            results.append(types.Part.from_function_response(name=call.name, response=result))
+            results.append(types.Part.from_function_response(name=call.name, response=result, id=getattr(call, "id", None)))
         history.append(types.Content(role="user", parts=results))
 
     return {"answer": "I stopped after too many steps without a final answer. Try a simpler question.", "steps": steps}

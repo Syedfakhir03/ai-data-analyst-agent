@@ -41,7 +41,7 @@ streamlit run app.py
 From the command line: `python agent.py "Show monthly revenue for 2025"`
 Tests (no key needed): `python test_agent.py`
 
-Optional: `GEMINI_MODEL` picks the model (default `gemini-flash-latest`), and `SHOP_DB` points to another SQLite file.
+Optional: `GEMINI_MODEL` picks the model (default `gemini-3.6-flash`), and `SHOP_DB` points to another SQLite file.
 
 ## The data
 
@@ -54,3 +54,11 @@ Tables: `customers`, `products`, `orders`, `order_items`.
 - On ambiguous questions, LLM-written SQL can be wrong. That's why every query and result is shown, so you can check them.
 - Single-turn questions only. Follow-up questions ("and in 2024?") would need chat memory.
 - Next steps: connect to BigQuery instead of SQLite, add a small evaluation set of questions with known answers, and add follow-up conversation.
+
+## Troubleshooting
+
+`404 NOT_FOUND ... model is not found`: Google renames models from time to time. List the models your key can use, then pick one:
+```bash
+python -c "from google import genai; print([m.name for m in genai.Client().models.list() if 'flash' in m.name])"
+set GEMINI_MODEL=gemini-3.6-flash      # Mac/Linux: export GEMINI_MODEL=...
+```
