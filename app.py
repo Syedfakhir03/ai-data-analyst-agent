@@ -72,7 +72,11 @@ question = st.chat_input("Ask about sales, customers, products...") or st.sessio
 if question:
     st.chat_message("user").write(question)
     with st.chat_message("assistant", avatar="📊"):
-        with st.spinner("Writing SQL and analysing..."):
-            out = ask(question)
+        try:
+            with st.spinner("Writing SQL and analysing..."):
+                out = ask(question)
+        except Exception as e:  # show a readable message, not a traceback
+            st.error(f"The AI call failed: {type(e).__name__}: {e}\n\nCheck your GEMINI_API_KEY and GEMINI_MODEL (see the README's Troubleshooting section).")
+            st.stop()
         show(out)
     st.session_state.history.append((question, out))
